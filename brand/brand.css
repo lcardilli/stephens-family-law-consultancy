@@ -1,0 +1,151 @@
+/*
+ * Stephens Family Law Consultancy
+ * Brand Design Tokens — v1.0
+ * 213 Sterling Road, Unit 210
+ */
+
+:root {
+  /* ─── COLOURS ─── */
+  --sflc-navy:        #1a2744;
+  --sflc-navy-mid:    #243360;
+  --sflc-gold:        #b8892a;
+  --sflc-gold-light:  #c9973a;
+  --sflc-gold-pale:   #d4a94a;
+  --sflc-cream:       #f9f6f0;
+  --sflc-slate:       #6b7280;
+  --sflc-charcoal:    #1f2937;
+  --sflc-near-black:  #111827;
+  --sflc-white:       #ffffff;
+
+  /* ─── TYPOGRAPHY ─── */
+  --sflc-font-display: 'Playfair Display', Georgia, 'Times New Roman', serif;
+  --sflc-font-body:    'Inter', system-ui, -apple-system, sans-serif;
+
+  /* ─── TYPE SCALE ─── */
+  --sflc-text-xs:   0.6875rem;  /* 11px */
+  --sflc-text-sm:   0.8125rem;  /* 13px */
+  --sflc-text-base: 1rem;       /* 16px */
+  --sflc-text-lg:   1.25rem;    /* 20px */
+  --sflc-text-xl:   1.625rem;   /* 26px */
+  --sflc-text-2xl:  2.125rem;   /* 34px */
+  --sflc-text-3xl:  2.625rem;   /* 42px */
+  --sflc-text-4xl:  3.375rem;   /* 54px */
+
+  /* ─── SPACING (4-pt grid) ─── */
+  --sflc-space-1:   4px;
+  --sflc-space-2:   8px;
+  --sflc-space-3:   12px;
+  --sflc-space-4:   16px;
+  --sflc-space-5:   20px;
+  --sflc-space-6:   24px;
+  --sflc-space-8:   32px;
+  --sflc-space-10:  40px;
+  --sflc-space-12:  48px;
+  --sflc-space-16:  64px;
+  --sflc-space-20:  80px;
+  --sflc-space-24:  96px;
+
+  /* ─── BORDER RADIUS ─── */
+  --sflc-radius-sm:  4px;
+  --sflc-radius-md:  8px;
+  --sflc-radius-lg:  12px;
+  --sflc-radius-full: 9999px;
+
+  /* ─── SHADOWS ─── */
+  --sflc-shadow-sm:  0 2px 8px rgba(26, 39, 68, 0.07);
+  --sflc-shadow-md:  0 4px 20px rgba(26, 39, 68, 0.10);
+  --sflc-shadow-lg:  0 12px 40px rgba(26, 39, 68, 0.14);
+
+  /* ─── TRANSITIONS ─── */
+  --sflc-transition: 0.2s ease;
+
+  /* ─── LETTER SPACING ─── */
+  --sflc-tracking-tight:  -0.01em;
+  --sflc-tracking-normal:  0;
+  --sflc-tracking-wide:    0.04em;
+  --sflc-tracking-wider:   0.08em;
+  --sflc-tracking-widest:  0.18em;
+
+  /* ─── LINE HEIGHT ─── */
+  --sflc-leading-tight:  1.2;
+  --sflc-leading-snug:   1.4;
+  --sflc-leading-normal: 1.6;
+  --sflc-leading-relaxed:1.75;
+}
+
+/* ─── UTILITY CLASSES ─── */
+
+.sflc-text-display {
+  font-family: var(--sflc-font-display);
+  font-weight: 700;
+  color: var(--sflc-navy);
+  line-height: var(--sflc-leading-tight);
+}
+
+.sflc-text-body {
+  font-family: var(--sflc-font-body);
+  font-weight: 400;
+  color: var(--sflc-charcoal);
+  line-height: var(--sflc-leading-relaxed);
+}
+
+.sflc-tag {
+  font-family: var(--sflc-font-body);
+  font-size: var(--sflc-text-xs);
+  font-weight: 700;
+  letter-spacing: var(--sflc-tracking-widest);
+  text-transform: uppercase;
+  color: var(--sflc-gold);
+}
+
+.sflc-btn-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--sflc-gold);
+  color: var(--sflc-white);
+  padding: 14px 30px;
+  border: none;
+  border-radius: var(--sflc-radius-sm);
+  font-family: var(--sflc-font-body);
+  font-size: var(--sflc-text-base);
+  font-weight: 600;
+  cursor: pointer;
+  text-decoration: none;
+  transition: background var(--sflc-transition), transform var(--sflc-transition);
+  letter-spacing: var(--sflc-tracking-wide);
+}
+
+.sflc-btn-primary:hover {
+  background: var(--sflc-gold-light);
+  transform: translateY(-1px);
+}
+
+.sflc-btn-outline {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: transparent;
+  color: var(--sflc-navy);
+  padding: 13px 30px;
+  border: 2px solid var(--sflc-navy);
+  border-radius: var(--sflc-radius-sm);
+  font-family: var(--sflc-font-body);
+  font-size: var(--sflc-text-base);
+  font-weight: 600;
+  cursor: pointer;
+  text-decoration: none;
+  transition: border-color var(--sflc-transition), color var(--sflc-transition);
+}
+
+.sflc-btn-outline:hover {
+  border-color: var(--sflc-gold);
+  color: var(--sflc-gold);
+}
+
+.sflc-divider-gold {
+  height: 3px;
+  background: linear-gradient(to right, var(--sflc-gold), var(--sflc-gold-pale));
+  border: none;
+  border-radius: 2px;
+}

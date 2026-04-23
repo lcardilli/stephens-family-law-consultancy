@@ -1,0 +1,1017 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Stephens Family Law Consultancy</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --navy:   #1a2744;
+      --gold:   #b8892a;
+      --gold-light: #d4a94a;
+      --cream:  #f9f6f0;
+      --white:  #ffffff;
+      --gray:   #6b7280;
+      --light:  #f3f4f6;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      color: #1f2937;
+      background: var(--white);
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 6%;
+      height: 72px;
+      background: rgba(26, 39, 68, 0.97);
+      backdrop-filter: blur(8px);
+    }
+
+    .nav-logo {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+    }
+
+    .nav-logo .scales {
+      font-size: 22px;
+      color: var(--gold);
+    }
+
+    .nav-logo span {
+      font-family: 'Playfair Display', serif;
+      font-size: 17px;
+      font-weight: 600;
+      color: var(--white);
+      letter-spacing: 0.3px;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 36px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      color: rgba(255,255,255,0.82);
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: 500;
+      letter-spacing: 0.5px;
+      transition: color 0.2s;
+    }
+
+    .nav-links a:hover { color: var(--gold-light); }
+
+    .nav-cta {
+      background: var(--gold);
+      color: var(--white) !important;
+      padding: 9px 22px;
+      border-radius: 4px;
+      font-weight: 600 !important;
+      transition: background 0.2s !important;
+    }
+
+    .nav-cta:hover { background: var(--gold-light) !important; color: var(--white) !important; }
+
+    /* ── HERO ── */
+    .hero {
+      min-height: 100vh;
+      background:
+        linear-gradient(to right, rgba(26,39,68,0.92) 55%, rgba(26,39,68,0.55)),
+        url('https://images.unsplash.com/photo-1589829545856-d10d557cf95f?w=1600&q=80') center/cover no-repeat;
+      display: flex;
+      align-items: center;
+      padding: 120px 6% 80px;
+    }
+
+    .hero-content { max-width: 600px; }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(184,137,42,0.18);
+      border: 1px solid var(--gold);
+      color: var(--gold-light);
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      padding: 6px 16px;
+      border-radius: 2px;
+      margin-bottom: 24px;
+    }
+
+    .hero h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(36px, 5vw, 58px);
+      font-weight: 700;
+      color: var(--white);
+      line-height: 1.18;
+      margin-bottom: 22px;
+    }
+
+    .hero h1 em {
+      font-style: normal;
+      color: var(--gold-light);
+    }
+
+    .hero p {
+      font-size: 17px;
+      line-height: 1.75;
+      color: rgba(255,255,255,0.8);
+      margin-bottom: 40px;
+      max-width: 520px;
+    }
+
+    .hero-buttons {
+      display: flex;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .btn-primary {
+      background: var(--gold);
+      color: var(--white);
+      padding: 15px 32px;
+      border: none;
+      border-radius: 4px;
+      font-size: 15px;
+      font-weight: 600;
+      cursor: pointer;
+      text-decoration: none;
+      transition: background 0.2s, transform 0.15s;
+      letter-spacing: 0.3px;
+    }
+
+    .btn-primary:hover { background: var(--gold-light); transform: translateY(-1px); }
+
+    .btn-outline {
+      background: transparent;
+      color: var(--white);
+      padding: 15px 32px;
+      border: 2px solid rgba(255,255,255,0.55);
+      border-radius: 4px;
+      font-size: 15px;
+      font-weight: 600;
+      cursor: pointer;
+      text-decoration: none;
+      transition: border-color 0.2s, color 0.2s;
+    }
+
+    .btn-outline:hover { border-color: var(--white); }
+
+    /* ── TRUST BAR ── */
+    .trust-bar {
+      background: var(--cream);
+      padding: 28px 6%;
+      display: flex;
+      justify-content: center;
+      gap: clamp(24px, 6vw, 80px);
+      flex-wrap: wrap;
+      border-bottom: 1px solid #e5e0d5;
+    }
+
+    .trust-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      color: var(--navy);
+      font-size: 14px;
+      font-weight: 500;
+    }
+
+    .trust-item .icon { font-size: 18px; color: var(--gold); }
+
+    /* ── SECTION SHARED ── */
+    section { padding: 90px 6%; }
+
+    .section-tag {
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 12px;
+    }
+
+    .section-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(28px, 3.5vw, 42px);
+      font-weight: 700;
+      color: var(--navy);
+      line-height: 1.25;
+      margin-bottom: 16px;
+    }
+
+    .section-sub {
+      font-size: 16px;
+      color: var(--gray);
+      line-height: 1.75;
+      max-width: 560px;
+    }
+
+    /* ── SERVICES ── */
+    .services { background: var(--white); }
+
+    .services-header { text-align: center; margin-bottom: 56px; }
+    .services-header .section-sub { margin: 0 auto; }
+
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+      gap: 28px;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .service-card {
+      background: var(--cream);
+      border-radius: 8px;
+      padding: 36px 30px;
+      border: 1px solid #ede8df;
+      transition: box-shadow 0.25s, transform 0.2s;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .service-card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0;
+      width: 4px;
+      height: 100%;
+      background: var(--gold);
+      transform: scaleY(0);
+      transform-origin: bottom;
+      transition: transform 0.25s;
+    }
+
+    .service-card:hover { box-shadow: 0 12px 40px rgba(26,39,68,0.1); transform: translateY(-3px); }
+    .service-card:hover::before { transform: scaleY(1); }
+
+    .service-icon {
+      font-size: 34px;
+      margin-bottom: 18px;
+      display: block;
+    }
+
+    .service-card h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--navy);
+      margin-bottom: 10px;
+    }
+
+    .service-card p {
+      font-size: 14px;
+      color: var(--gray);
+      line-height: 1.7;
+    }
+
+    /* ── WHY US ── */
+    .why { background: var(--navy); }
+
+    .why-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 72px;
+      align-items: center;
+    }
+
+    .why .section-title { color: var(--white); }
+    .why .section-sub { color: rgba(255,255,255,0.65); }
+
+    .why-points { margin-top: 36px; display: flex; flex-direction: column; gap: 22px; }
+
+    .why-point {
+      display: flex;
+      gap: 16px;
+      align-items: flex-start;
+    }
+
+    .why-point .check {
+      width: 28px;
+      height: 28px;
+      background: var(--gold);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 13px;
+      color: var(--white);
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+
+    .why-point h4 { font-size: 15px; font-weight: 600; color: var(--white); margin-bottom: 4px; }
+    .why-point p  { font-size: 14px; color: rgba(255,255,255,0.6); line-height: 1.6; }
+
+    .why-stats {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px;
+    }
+
+    .stat-card {
+      background: rgba(255,255,255,0.06);
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 8px;
+      padding: 32px 24px;
+      text-align: center;
+    }
+
+    .stat-card .number {
+      font-family: 'Playfair Display', serif;
+      font-size: 46px;
+      font-weight: 700;
+      color: var(--gold-light);
+      line-height: 1;
+      margin-bottom: 8px;
+    }
+
+    .stat-card .label {
+      font-size: 13px;
+      color: rgba(255,255,255,0.6);
+      line-height: 1.5;
+    }
+
+    /* ── PROCESS ── */
+    .process { background: var(--cream); }
+    .process-header { text-align: center; margin-bottom: 56px; }
+    .process-header .section-sub { margin: 0 auto; }
+
+    .steps {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 0;
+      max-width: 1100px;
+      margin: 0 auto;
+      position: relative;
+    }
+
+    .steps::before {
+      content: '';
+      position: absolute;
+      top: 40px;
+      left: 10%;
+      right: 10%;
+      height: 2px;
+      background: linear-gradient(to right, var(--gold), var(--gold-light));
+      z-index: 0;
+    }
+
+    .step {
+      text-align: center;
+      padding: 0 20px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .step-number {
+      width: 80px;
+      height: 80px;
+      border-radius: 50%;
+      background: var(--white);
+      border: 3px solid var(--gold);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Playfair Display', serif;
+      font-size: 26px;
+      font-weight: 700;
+      color: var(--navy);
+      margin: 0 auto 20px;
+      position: relative;
+      z-index: 2;
+    }
+
+    .step h4 {
+      font-family: 'Playfair Display', serif;
+      font-size: 17px;
+      font-weight: 700;
+      color: var(--navy);
+      margin-bottom: 8px;
+    }
+
+    .step p {
+      font-size: 13px;
+      color: var(--gray);
+      line-height: 1.65;
+    }
+
+    /* ── TESTIMONIALS ── */
+    .testimonials { background: var(--white); }
+    .testimonials-header { text-align: center; margin-bottom: 56px; }
+
+    .testimonials-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 28px;
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    .testimonial-card {
+      border: 1px solid #e5e7eb;
+      border-radius: 8px;
+      padding: 32px;
+      position: relative;
+    }
+
+    .quote-mark {
+      font-family: 'Playfair Display', serif;
+      font-size: 72px;
+      color: var(--gold);
+      line-height: 0.5;
+      margin-bottom: 20px;
+      display: block;
+    }
+
+    .testimonial-card p {
+      font-size: 15px;
+      color: #374151;
+      line-height: 1.75;
+      margin-bottom: 24px;
+      font-style: italic;
+    }
+
+    .testimonial-author { display: flex; align-items: center; gap: 12px; }
+
+    .author-avatar {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background: var(--navy);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      color: var(--gold-light);
+      font-size: 16px;
+      flex-shrink: 0;
+    }
+
+    .author-name { font-weight: 600; font-size: 14px; color: var(--navy); }
+    .author-role { font-size: 12px; color: var(--gray); }
+
+    .stars { color: var(--gold); font-size: 13px; margin-bottom: 6px; }
+
+    /* ── CTA BAND ── */
+    .cta-band {
+      background: linear-gradient(135deg, var(--navy) 0%, #243360 100%);
+      padding: 80px 6%;
+      text-align: center;
+    }
+
+    .cta-band h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(26px, 3.5vw, 40px);
+      color: var(--white);
+      margin-bottom: 16px;
+    }
+
+    .cta-band p {
+      color: rgba(255,255,255,0.7);
+      font-size: 16px;
+      max-width: 520px;
+      margin: 0 auto 36px;
+      line-height: 1.7;
+    }
+
+    /* ── CONTACT ── */
+    .contact { background: var(--cream); }
+
+    .contact-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1fr 1.2fr;
+      gap: 64px;
+      align-items: start;
+    }
+
+    .contact-info .section-sub { margin-bottom: 36px; }
+
+    .contact-details { display: flex; flex-direction: column; gap: 20px; }
+
+    .contact-row {
+      display: flex;
+      gap: 14px;
+      align-items: flex-start;
+    }
+
+    .contact-row .ci {
+      font-size: 22px;
+      color: var(--gold);
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+
+    .contact-row strong { display: block; font-size: 13px; font-weight: 600; color: var(--navy); margin-bottom: 2px; }
+    .contact-row span   { font-size: 14px; color: var(--gray); line-height: 1.5; }
+
+    /* FORM */
+    .contact-form {
+      background: var(--white);
+      border-radius: 10px;
+      padding: 44px;
+      box-shadow: 0 4px 30px rgba(26,39,68,0.08);
+    }
+
+    .contact-form h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 22px;
+      color: var(--navy);
+      margin-bottom: 28px;
+    }
+
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 16px; }
+
+    .field { display: flex; flex-direction: column; gap: 6px; margin-bottom: 16px; }
+    .field label { font-size: 13px; font-weight: 600; color: var(--navy); }
+    .field input,
+    .field select,
+    .field textarea {
+      border: 1.5px solid #d1d5db;
+      border-radius: 5px;
+      padding: 11px 14px;
+      font-size: 14px;
+      font-family: 'Inter', sans-serif;
+      color: #1f2937;
+      outline: none;
+      background: #fafafa;
+      transition: border-color 0.2s;
+      resize: vertical;
+    }
+    .field input:focus,
+    .field select:focus,
+    .field textarea:focus { border-color: var(--gold); background: var(--white); }
+
+    .submit-btn {
+      width: 100%;
+      background: var(--navy);
+      color: var(--white);
+      border: none;
+      padding: 14px;
+      border-radius: 5px;
+      font-size: 15px;
+      font-weight: 600;
+      cursor: pointer;
+      font-family: 'Inter', sans-serif;
+      letter-spacing: 0.3px;
+      transition: background 0.2s;
+    }
+
+    .submit-btn:hover { background: #243360; }
+
+    .privacy-note {
+      text-align: center;
+      font-size: 12px;
+      color: var(--gray);
+      margin-top: 12px;
+    }
+
+    /* ── FOOTER ── */
+    footer {
+      background: #111827;
+      color: rgba(255,255,255,0.55);
+      padding: 48px 6% 28px;
+    }
+
+    .footer-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr;
+      gap: 48px;
+      padding-bottom: 36px;
+      border-bottom: 1px solid rgba(255,255,255,0.08);
+    }
+
+    .footer-brand .nav-logo span { font-size: 16px; }
+
+    .footer-brand p {
+      font-size: 13px;
+      line-height: 1.75;
+      margin-top: 14px;
+      max-width: 300px;
+    }
+
+    .footer-col h4 {
+      color: var(--white);
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+      margin-bottom: 16px;
+    }
+
+    .footer-col ul { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+    .footer-col ul a { color: rgba(255,255,255,0.5); font-size: 13px; text-decoration: none; transition: color 0.2s; }
+    .footer-col ul a:hover { color: var(--gold-light); }
+
+    .footer-bottom {
+      max-width: 1200px;
+      margin: 24px auto 0;
+      display: flex;
+      justify-content: space-between;
+      font-size: 12px;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .disclaimer {
+      background: #0f1724;
+      padding: 16px 6%;
+      text-align: center;
+      font-size: 11.5px;
+      color: rgba(255,255,255,0.35);
+      line-height: 1.6;
+    }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 900px) {
+      .why-inner   { grid-template-columns: 1fr; gap: 48px; }
+      .contact-inner { grid-template-columns: 1fr; gap: 40px; }
+      .footer-inner  { grid-template-columns: 1fr 1fr; }
+      .steps::before { display: none; }
+      .nav-links { display: none; }
+    }
+
+    @media (max-width: 600px) {
+      .footer-inner { grid-template-columns: 1fr; }
+      .form-row { grid-template-columns: 1fr; }
+      .contact-form { padding: 28px 20px; }
+      .why-stats { grid-template-columns: 1fr 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav>
+    <a class="nav-logo" href="#">
+      <span class="scales">⚖</span>
+      <span>Stephens Family Law Consultancy</span>
+    </a>
+    <ul class="nav-links">
+      <li><a href="#services">Services</a></li>
+      <li><a href="#why">About</a></li>
+      <li><a href="#process">Our Process</a></li>
+      <li><a href="#testimonials">Reviews</a></li>
+      <li><a href="#contact" class="nav-cta">Free Consultation</a></li>
+    </ul>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-content">
+      <div class="hero-badge">⚖ Trusted Family Law Consultancy</div>
+      <h1>Guiding Families Through <em>Difficult Times</em> with Clarity</h1>
+      <p>At Stephens Family Law Consultancy, Toronto's trusted family law consultancy, we provide compassionate, expert legal guidance for every stage of family life — from divorce and custody to adoption and estate planning.</p>
+      <div class="hero-buttons">
+        <a href="#contact" class="btn-primary">Book a Free Consultation</a>
+        <a href="#services" class="btn-outline">Explore Our Services</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- TRUST BAR -->
+  <div class="trust-bar">
+    <div class="trust-item"><span class="icon">✓</span> Confidential Consultations</div>
+    <div class="trust-item"><span class="icon">✓</span> 20+ Years Combined Experience</div>
+    <div class="trust-item"><span class="icon">✓</span> Client-First Approach</div>
+    <div class="trust-item"><span class="icon">✓</span> No-Obligation Initial Meeting</div>
+  </div>
+
+  <!-- SERVICES -->
+  <section class="services" id="services">
+    <div class="services-header">
+      <div class="section-tag">What We Do</div>
+      <h2 class="section-title">Comprehensive Family Law Services</h2>
+      <p class="section-sub">We handle every aspect of family law with discretion, empathy, and proven legal expertise — so you can focus on what matters most.</p>
+    </div>
+    <div class="services-grid">
+      <div class="service-card">
+        <span class="service-icon">💍</span>
+        <h3>Divorce &amp; Separation</h3>
+        <p>Navigating the end of a marriage requires careful legal guidance. We help you reach fair resolutions on property, support, and division of assets.</p>
+      </div>
+      <div class="service-card">
+        <span class="service-icon">👨‍👩‍👧</span>
+        <h3>Child Custody &amp; Support</h3>
+        <p>We advocate firmly for your children's best interests, helping establish custody arrangements and support agreements that put family first.</p>
+      </div>
+      <div class="service-card">
+        <span class="service-icon">📋</span>
+        <h3>Prenuptial Agreements</h3>
+        <p>Protect your future with a clear, legally sound prenuptial agreement drafted to reflect both parties' interests before marriage.</p>
+      </div>
+      <div class="service-card">
+        <span class="service-icon">🏠</span>
+        <h3>Property &amp; Asset Division</h3>
+        <p>Complex asset division handled equitably. We assess matrimonial property, businesses, pensions, and international assets.</p>
+      </div>
+      <div class="service-card">
+        <span class="service-icon">🤝</span>
+        <h3>Adoption &amp; Guardianship</h3>
+        <p>Guiding families through the adoption process and guardianship applications with patience, precision, and genuine care.</p>
+      </div>
+      <div class="service-card">
+        <span class="service-icon">🛡️</span>
+        <h3>Domestic Violence &amp; Protection Orders</h3>
+        <p>We act swiftly to protect you and your family. Emergency orders, safety plans, and ongoing legal representation when you need it most.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- WHY US -->
+  <section class="why" id="why">
+    <div class="why-inner">
+      <div>
+        <div class="section-tag">Why Choose Us</div>
+        <h2 class="section-title">A Consultancy That Puts <em style="font-style:normal; color:var(--gold-light)">People First</em></h2>
+        <p class="section-sub">We understand that family law matters are never just legal — they are deeply personal. Our team combines rigorous expertise with genuine compassion.</p>
+        <div class="why-points">
+          <div class="why-point">
+            <div class="check">✓</div>
+            <div>
+              <h4>Personalised Strategy</h4>
+              <p>Every case is unique. We tailor our approach to your specific circumstances, goals, and family dynamics.</p>
+            </div>
+          </div>
+          <div class="why-point">
+            <div class="check">✓</div>
+            <div>
+              <h4>Transparent Communication</h4>
+              <p>Plain-language advice at every step — no legal jargon, no surprises. You always know where you stand.</p>
+            </div>
+          </div>
+          <div class="why-point">
+            <div class="check">✓</div>
+            <div>
+              <h4>Mediation &amp; Collaborative Focus</h4>
+              <p>Where possible, we pursue amicable resolutions to reduce cost, time, and emotional strain on all parties.</p>
+            </div>
+          </div>
+          <div class="why-point">
+            <div class="check">✓</div>
+            <div>
+              <h4>Proven Track Record</h4>
+              <p>Hundreds of families guided through complex situations with successful, lasting outcomes.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="why-stats">
+        <div class="stat-card">
+          <div class="number">500+</div>
+          <div class="label">Families Successfully Represented</div>
+        </div>
+        <div class="stat-card">
+          <div class="number">20+</div>
+          <div class="label">Years of Combined Legal Experience</div>
+        </div>
+        <div class="stat-card">
+          <div class="number">96%</div>
+          <div class="label">Client Satisfaction Rate</div>
+        </div>
+        <div class="stat-card">
+          <div class="number">100%</div>
+          <div class="label">Confidential &amp; Discreet Service</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROCESS -->
+  <section class="process" id="process">
+    <div class="process-header">
+      <div class="section-tag">How It Works</div>
+      <h2 class="section-title">Our Simple Four-Step Process</h2>
+      <p class="section-sub">We make getting expert legal help straightforward. Here is how we work with you from first contact to resolution.</p>
+    </div>
+    <div class="steps">
+      <div class="step">
+        <div class="step-number">1</div>
+        <h4>Free Consultation</h4>
+        <p>Book a confidential, no-obligation consultation to discuss your situation and understand your options.</p>
+      </div>
+      <div class="step">
+        <div class="step-number">2</div>
+        <h4>Case Assessment</h4>
+        <p>We assess your case in detail, identify key issues, and develop a tailored legal strategy for you.</p>
+      </div>
+      <div class="step">
+        <div class="step-number">3</div>
+        <h4>Active Representation</h4>
+        <p>Our consultants handle negotiations, documentation, and court proceedings on your behalf.</p>
+      </div>
+      <div class="step">
+        <div class="step-number">4</div>
+        <h4>Resolution &amp; Aftercare</h4>
+        <p>We work toward the best outcome, then provide ongoing guidance to ensure lasting stability for your family.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- TESTIMONIALS -->
+  <section class="testimonials" id="testimonials">
+    <div class="testimonials-header">
+      <div class="section-tag">Client Reviews</div>
+      <h2 class="section-title">Families Trust Stephens</h2>
+    </div>
+    <div class="testimonials-grid">
+      <div class="testimonial-card">
+        <span class="quote-mark">"</span>
+        <div class="stars">★★★★★</div>
+        <p>Stephens Family Law helped me through the most difficult period of my life with professionalism and genuine care. They explained everything clearly and fought hard for my children's best interests.</p>
+        <div class="testimonial-author">
+          <div class="author-avatar">MR</div>
+          <div>
+            <div class="author-name">Margaret R.</div>
+            <div class="author-role">Custody &amp; Divorce Client</div>
+          </div>
+        </div>
+      </div>
+      <div class="testimonial-card">
+        <span class="quote-mark">"</span>
+        <div class="stars">★★★★★</div>
+        <p>From the first consultation I felt heard and supported. The team drafted our prenuptial agreement efficiently and ensured we both felt protected. Highly recommend to anyone starting this process.</p>
+        <div class="testimonial-author">
+          <div class="author-avatar">JT</div>
+          <div>
+            <div class="author-name">James T.</div>
+            <div class="author-role">Prenuptial Agreement Client</div>
+          </div>
+        </div>
+      </div>
+      <div class="testimonial-card">
+        <span class="quote-mark">"</span>
+        <div class="stars">★★★★★</div>
+        <p>After a complicated separation involving property across two countries, Stephens handled everything seamlessly. I could not have asked for a more thorough and compassionate team.</p>
+        <div class="testimonial-author">
+          <div class="author-avatar">AK</div>
+          <div>
+            <div class="author-name">Amelia K.</div>
+            <div class="author-role">Asset Division Client</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA BAND -->
+  <div class="cta-band">
+    <h2>Ready to Take the First Step?</h2>
+    <p>Our consultants are available for a free, confidential conversation. There is no pressure — just expert advice when you need it most.</p>
+    <a href="#contact" class="btn-primary">Schedule Your Free Consultation</a>
+  </div>
+
+  <!-- CONTACT -->
+  <section class="contact" id="contact">
+    <div class="contact-inner">
+      <div class="contact-info">
+        <div class="section-tag">Get in Touch</div>
+        <h2 class="section-title">We Are Here to Help</h2>
+        <p class="section-sub">Reach out to book your free consultation or to ask any questions. All enquiries are treated with complete confidentiality.</p>
+        <div class="contact-details">
+          <div class="contact-row">
+            <span class="ci">📍</span>
+            <div>
+              <strong>Office Address</strong>
+              <span>213 Sterling Road, Unit 210, Toronto, ON</span>
+            </div>
+          </div>
+          <div class="contact-row">
+            <span class="ci">📞</span>
+            <div>
+              <strong>Phone</strong>
+              <span>(555) 000-1234</span>
+            </div>
+          </div>
+          <div class="contact-row">
+            <span class="ci">✉️</span>
+            <div>
+              <strong>Email</strong>
+              <span>info@stephensfamilylaw.com</span>
+            </div>
+          </div>
+          <div class="contact-row">
+            <span class="ci">🕐</span>
+            <div>
+              <strong>Office Hours</strong>
+              <span>Monday – Friday: 9:00 AM – 6:00 PM<br>Saturday: 10:00 AM – 2:00 PM</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="contact-form">
+        <h3>Book Your Free Consultation</h3>
+        <div class="form-row">
+          <div class="field">
+            <label for="fname">First Name</label>
+            <input type="text" id="fname" placeholder="Jane" />
+          </div>
+          <div class="field">
+            <label for="lname">Last Name</label>
+            <input type="text" id="lname" placeholder="Smith" />
+          </div>
+        </div>
+        <div class="field">
+          <label for="email">Email Address</label>
+          <input type="email" id="email" placeholder="jane@example.com" />
+        </div>
+        <div class="field">
+          <label for="phone">Phone Number</label>
+          <input type="tel" id="phone" placeholder="(555) 000-0000" />
+        </div>
+        <div class="field">
+          <label for="service">Area of Concern</label>
+          <select id="service">
+            <option value="">— Select a service —</option>
+            <option>Divorce &amp; Separation</option>
+            <option>Child Custody &amp; Support</option>
+            <option>Prenuptial Agreement</option>
+            <option>Property &amp; Asset Division</option>
+            <option>Adoption &amp; Guardianship</option>
+            <option>Domestic Violence &amp; Protection Orders</option>
+            <option>Other</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="message">Brief Description (optional)</label>
+          <textarea id="message" rows="4" placeholder="Tell us a little about your situation..."></textarea>
+        </div>
+        <button class="submit-btn" type="submit">Send My Request →</button>
+        <p class="privacy-note">🔒 All information is strictly confidential and protected.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <a class="nav-logo" href="#">
+          <span class="scales" style="color:var(--gold)">⚖</span>
+          <span style="color:rgba(255,255,255,0.9)">Stephens Family Law Consultancy</span>
+        </a>
+        <p>Providing compassionate, expert family law consultancy to families across Toronto from our office at 213 Sterling Road, Unit 210. Guiding families through life's most important transitions.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Services</h4>
+        <ul>
+          <li><a href="#services">Divorce &amp; Separation</a></li>
+          <li><a href="#services">Child Custody</a></li>
+          <li><a href="#services">Prenuptial Agreements</a></li>
+          <li><a href="#services">Asset Division</a></li>
+          <li><a href="#services">Adoption</a></li>
+          <li><a href="#services">Protection Orders</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Company</h4>
+        <ul>
+          <li><a href="#why">About Us</a></li>
+          <li><a href="#process">Our Process</a></li>
+          <li><a href="#testimonials">Client Reviews</a></li>
+          <li><a href="#contact">Contact</a></li>
+          <li><span style="color:rgba(255,255,255,0.5);font-size:13px;cursor:default;">Privacy Policy</span></li>
+          <li><span style="color:rgba(255,255,255,0.5);font-size:13px;cursor:default;">Terms of Service</span></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 Stephens Family Law Consultancy. All rights reserved.</span>
+      <span>213 Sterling Road, Unit 210 · Toronto, ON</span>
+    </div>
+  </footer>
+
+  <div class="disclaimer">
+    The information on this website is for general informational purposes only and does not constitute legal advice.
+    Viewing this site does not create a solicitor-client relationship. Please consult a qualified legal professional for advice specific to your situation.
+  </div>
+
+</body>
+</html>

@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <title>Values Poster — Stephens Family Law Consultancy</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet"/>
+  <style>
+    @page { size: A3 landscape; margin: 0; }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      width: 420mm;
+      height: 297mm;
+      font-family: 'Inter', sans-serif;
+      overflow: hidden;
+      position: relative;
+      background: #f9f6f0;
+    }
+
+    /* Top navy header band */
+    .header {
+      background: #1a2744;
+      padding: 40px 72px 36px;
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .header::after {
+      content: '';
+      position: absolute;
+      bottom: 0; left: 0; right: 0;
+      height: 4px;
+      background: linear-gradient(to right, #b8892a, #d4a94a, #b8892a);
+    }
+
+    .header-brand {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+    .header-emblem {
+      width: 56px; height: 56px;
+      border-radius: 50%;
+      border: 1.5px solid rgba(184,137,42,0.55);
+      background: rgba(184,137,42,0.08);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 26px;
+    }
+    .header-brand-text .name {
+      font-family: 'Playfair Display', serif;
+      font-size: 20px;
+      font-weight: 700;
+      color: #ffffff;
+    }
+    .header-brand-text .sub {
+      font-size: 10px;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.4);
+      margin-top: 4px;
+    }
+
+    .header-title {
+      text-align: right;
+    }
+    .header-title .label {
+      font-size: 10px;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: #b8892a;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+    .header-title h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: 32px;
+      font-weight: 700;
+      color: #ffffff;
+      line-height: 1.15;
+    }
+    .header-title h2 em { font-style: italic; color: #c9973a; }
+
+    /* Values grid */
+    .values-body {
+      padding: 48px 72px 36px;
+    }
+
+    .values-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 24px;
+    }
+
+    .value-card {
+      background: #ffffff;
+      border-radius: 8px;
+      padding: 32px 26px;
+      border: 1px solid #ede8df;
+      position: relative;
+      overflow: hidden;
+      text-align: center;
+    }
+
+    .value-card::after {
+      content: '';
+      position: absolute;
+      bottom: 0; left: 0; right: 0;
+      height: 3px;
+      background: linear-gradient(to right, #b8892a, #d4a94a);
+    }
+
+    .value-number {
+      font-family: 'Playfair Display', serif;
+      font-size: 52px;
+      font-weight: 700;
+      color: rgba(26,39,68,0.07);
+      line-height: 1;
+      margin-bottom: -8px;
+    }
+
+    .value-icon {
+      font-size: 36px;
+      display: block;
+      margin-bottom: 14px;
+    }
+
+    .value-card h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 20px;
+      font-weight: 700;
+      color: #1a2744;
+      margin-bottom: 10px;
+    }
+
+    .value-card p {
+      font-size: 13px;
+      color: #6b7280;
+      line-height: 1.65;
+    }
+
+    /* Bottom strip */
+    .bottom-strip {
+      position: absolute;
+      bottom: 0; left: 0; right: 0;
+      background: #1a2744;
+      padding: 18px 72px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .bottom-strip .quote {
+      font-family: 'Playfair Display', serif;
+      font-size: 16px;
+      font-style: italic;
+      color: rgba(255,255,255,0.7);
+    }
+    .bottom-strip .quote strong {
+      font-style: normal;
+      color: #c9973a;
+      font-weight: 600;
+    }
+
+    .bottom-strip .address {
+      font-size: 12px;
+      color: rgba(255,255,255,0.35);
+      text-align: right;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="header">
+    <div class="header-brand">
+      <div class="header-emblem">⚖</div>
+      <div class="header-brand-text">
+        <div class="name">Stephens Family Law Consultancy</div>
+        <div class="sub">213 Sterling Road, Unit 210</div>
+      </div>
+    </div>
+    <div class="header-title">
+      <div class="label">What We Stand For</div>
+      <h2>Our <em>Core Values</em></h2>
+    </div>
+  </div>
+
+  <div class="values-body">
+    <div class="values-grid">
+      <div class="value-card">
+        <div class="value-number">01</div>
+        <span class="value-icon">🤝</span>
+        <h3>Compassion</h3>
+        <p>We recognise the emotional weight behind every case. You are not a file number — you are a person, and we treat you as one.</p>
+      </div>
+      <div class="value-card">
+        <div class="value-number">02</div>
+        <span class="value-icon">⚖</span>
+        <h3>Integrity</h3>
+        <p>We give you honest advice, even when it is not what you hoped to hear. Our duty is to your best interests, always.</p>
+      </div>
+      <div class="value-card">
+        <div class="value-number">03</div>
+        <span class="value-icon">🔒</span>
+        <h3>Confidentiality</h3>
+        <p>Everything shared within our walls stays there. Absolute discretion is not a promise — it is a principle we never compromise.</p>
+      </div>
+      <div class="value-card">
+        <div class="value-number">04</div>
+        <span class="value-icon">🏆</span>
+        <h3>Excellence</h3>
+        <p>We hold ourselves to the highest standards of legal practice, continuous learning, and quality of counsel for every client.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="bottom-strip">
+    <div class="quote">"Guiding families through life's most important transitions — <strong>with clarity, care, and conviction.</strong>"</div>
+    <div class="address">213 Sterling Road, Unit 210 · info@stephensfamilylaw.com</div>
+  </div>
+
+</body>
+</html>

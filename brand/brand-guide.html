@@ -1,0 +1,541 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Brand Guide — Stephens Family Law Consultancy</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet"/>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --navy:       #1a2744;
+      --navy-mid:   #243360;
+      --gold:       #b8892a;
+      --gold-light: #c9973a;
+      --gold-pale:  #d4a94a;
+      --cream:      #f9f6f0;
+      --slate:      #6b7280;
+      --charcoal:   #1f2937;
+      --light:      #f3f4f6;
+      --white:      #ffffff;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: #f5f5f5;
+      color: var(--charcoal);
+      line-height: 1.6;
+    }
+
+    /* COVER */
+    .cover {
+      background: var(--navy);
+      padding: 80px 8% 70px;
+      position: relative;
+      overflow: hidden;
+    }
+    .cover::after {
+      content: '';
+      position: absolute;
+      bottom: 0; left: 0; right: 0;
+      height: 4px;
+      background: linear-gradient(to right, var(--gold), var(--gold-pale), var(--gold));
+    }
+    .cover-label {
+      font-size: 11px;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: var(--gold);
+      font-weight: 600;
+      margin-bottom: 16px;
+    }
+    .cover h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(32px, 5vw, 54px);
+      color: var(--white);
+      font-weight: 700;
+      line-height: 1.2;
+      margin-bottom: 12px;
+    }
+    .cover p {
+      color: rgba(255,255,255,0.55);
+      font-size: 15px;
+      max-width: 480px;
+    }
+    .cover-meta {
+      margin-top: 40px;
+      display: flex;
+      gap: 40px;
+    }
+    .cover-meta div { font-size: 12px; }
+    .cover-meta strong { display: block; color: var(--gold); font-size: 11px; letter-spacing: 1px; text-transform: uppercase; margin-bottom: 4px; }
+    .cover-meta span { color: rgba(255,255,255,0.65); }
+
+    /* LAYOUT */
+    .page { max-width: 1100px; margin: 0 auto; padding: 0 5% 80px; }
+
+    /* SECTIONS */
+    .section { margin-top: 72px; }
+    .section-title {
+      font-size: 11px;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: var(--gold);
+      font-weight: 700;
+      margin-bottom: 8px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid #e5e7eb;
+    }
+    .section-heading {
+      font-family: 'Playfair Display', serif;
+      font-size: 28px;
+      color: var(--navy);
+      font-weight: 700;
+      margin-bottom: 6px;
+      margin-top: 16px;
+    }
+    .section-desc {
+      font-size: 14px;
+      color: var(--slate);
+      max-width: 560px;
+      margin-bottom: 36px;
+    }
+
+    /* LOGO SECTION */
+    .logo-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 20px;
+    }
+    .logo-box {
+      border-radius: 8px;
+      padding: 48px 36px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+      gap: 16px;
+    }
+    .logo-box img { max-width: 100%; height: auto; }
+    .logo-box-label {
+      font-size: 11px;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      font-weight: 600;
+    }
+    .logo-light { background: var(--white); border: 1px solid #e5e7eb; }
+    .logo-light .logo-box-label { color: var(--slate); }
+    .logo-dark  { background: var(--navy); }
+    .logo-dark  .logo-box-label { color: rgba(255,255,255,0.45); }
+    .logo-cream { background: var(--cream); border: 1px solid #ede8df; }
+    .logo-cream .logo-box-label { color: var(--slate); }
+
+    .clear-space {
+      background: var(--light);
+      border-radius: 8px;
+      padding: 32px;
+      margin-top: 20px;
+      font-size: 13px;
+      color: var(--slate);
+      border-left: 3px solid var(--gold);
+    }
+    .clear-space strong { color: var(--navy); }
+
+    /* COLORS */
+    .color-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 16px;
+    }
+    .color-swatch {
+      border-radius: 8px;
+      overflow: hidden;
+      border: 1px solid rgba(0,0,0,0.08);
+    }
+    .swatch-block { height: 100px; }
+    .swatch-info { padding: 14px 16px; background: var(--white); }
+    .swatch-name { font-size: 13px; font-weight: 600; color: var(--navy); margin-bottom: 4px; }
+    .swatch-hex  { font-size: 12px; color: var(--slate); font-family: monospace; }
+    .swatch-role { font-size: 11px; color: #9ca3af; margin-top: 4px; }
+
+    /* TYPOGRAPHY */
+    .type-specimen { border-radius: 8px; background: var(--white); border: 1px solid #e5e7eb; padding: 36px; margin-bottom: 16px; }
+    .type-label {
+      font-size: 11px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--slate);
+      margin-bottom: 10px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .type-label span { font-family: monospace; font-size: 11px; }
+
+    .specimen-display {
+      font-family: 'Playfair Display', serif;
+      font-size: 42px;
+      color: var(--navy);
+      font-weight: 700;
+      line-height: 1.15;
+      margin-bottom: 12px;
+    }
+    .specimen-body {
+      font-family: 'Inter', sans-serif;
+      font-size: 16px;
+      color: var(--charcoal);
+      line-height: 1.75;
+    }
+    .specimen-weights {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-top: 20px;
+    }
+    .weight-row {
+      display: flex;
+      align-items: baseline;
+      gap: 16px;
+    }
+    .weight-row .wlabel { font-size: 11px; color: var(--slate); width: 80px; flex-shrink: 0; }
+    .weight-row .wsample { font-family: 'Inter', sans-serif; font-size: 18px; color: var(--navy); }
+
+    /* SPACING & SCALE */
+    .scale-grid { display: flex; flex-direction: column; gap: 12px; }
+    .scale-row { display: flex; align-items: center; gap: 16px; }
+    .scale-bar { background: var(--gold); border-radius: 3px; height: 10px; opacity: 0.85; }
+    .scale-label { font-size: 12px; color: var(--slate); width: 80px; flex-shrink: 0; }
+    .scale-value { font-size: 12px; font-family: monospace; color: var(--navy); }
+
+    /* USAGE RULES */
+    .rules-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+    }
+    .rule-card {
+      border-radius: 8px;
+      padding: 28px;
+      border: 1px solid #e5e7eb;
+      background: var(--white);
+    }
+    .rule-card.do   { border-top: 3px solid #22c55e; }
+    .rule-card.dont { border-top: 3px solid #ef4444; }
+    .rule-badge {
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      margin-bottom: 12px;
+      display: block;
+    }
+    .rule-card.do   .rule-badge { color: #16a34a; }
+    .rule-card.dont .rule-badge { color: #dc2626; }
+    .rule-card ul { padding-left: 16px; }
+    .rule-card li { font-size: 13px; color: var(--slate); margin-bottom: 8px; line-height: 1.5; }
+
+    /* ICONS & MOTIFS */
+    .motif-row {
+      display: flex;
+      gap: 24px;
+      flex-wrap: wrap;
+      align-items: center;
+      background: var(--white);
+      border: 1px solid #e5e7eb;
+      border-radius: 8px;
+      padding: 32px;
+    }
+    .motif-item { text-align: center; }
+    .motif-item .icon { font-size: 38px; display: block; margin-bottom: 8px; }
+    .motif-item span { font-size: 11px; color: var(--slate); letter-spacing: 1px; text-transform: uppercase; }
+
+    /* VOICE */
+    .voice-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    .voice-card {
+      background: var(--white);
+      border: 1px solid #e5e7eb;
+      border-radius: 8px;
+      padding: 24px;
+    }
+    .voice-card h4 { font-size: 14px; font-weight: 600; color: var(--navy); margin-bottom: 8px; }
+    .voice-card p  { font-size: 13px; color: var(--slate); line-height: 1.65; }
+    .voice-card .tag {
+      display: inline-block;
+      background: var(--cream);
+      color: var(--gold);
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      padding: 3px 10px;
+      border-radius: 2px;
+      margin-bottom: 10px;
+    }
+
+    /* FOOTER */
+    .guide-footer {
+      background: var(--navy);
+      padding: 32px 8%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 80px;
+    }
+    .guide-footer span { font-size: 12px; color: rgba(255,255,255,0.4); }
+    .guide-footer strong { color: var(--gold); }
+
+    @media (max-width: 700px) {
+      .rules-grid, .voice-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- COVER -->
+<div class="cover">
+  <div class="cover-label">Brand Identity System</div>
+  <h1>Stephens Family Law<br>Consultancy</h1>
+  <p>A comprehensive guide to our brand identity — how we look, speak, and present ourselves to the world.</p>
+  <div class="cover-meta">
+    <div><strong>Version</strong><span>1.0</span></div>
+    <div><strong>Date</strong><span>April 2026</span></div>
+    <div><strong>Address</strong><span>213 Sterling Road, Unit 210</span></div>
+  </div>
+</div>
+
+<div class="page">
+
+  <!-- LOGO -->
+  <div class="section">
+    <div class="section-title">01 — Logo</div>
+    <h2 class="section-heading">Primary Wordmark</h2>
+    <p class="section-desc">The Stephens mark combines a scales-of-justice emblem with a refined typographic lockup. The emblem and wordmark must never be separated or redrawn.</p>
+    <div class="logo-grid">
+      <div class="logo-box logo-light">
+        <img src="logo.svg" alt="Stephens Family Law — light background"/>
+        <div class="logo-box-label">On White</div>
+      </div>
+      <div class="logo-box logo-dark">
+        <img src="logo.svg" alt="Stephens Family Law — dark background" style="filter: brightness(0) invert(1) sepia(1) saturate(2) hue-rotate(5deg) brightness(1.2);"/>
+        <div class="logo-box-label">On Navy</div>
+      </div>
+      <div class="logo-box logo-cream">
+        <img src="logo.svg" alt="Stephens Family Law — cream background"/>
+        <div class="logo-box-label">On Cream</div>
+      </div>
+    </div>
+    <div class="clear-space">
+      <strong>Clear Space Rule:</strong> Always maintain a minimum clear space equal to the height of the "S" in STEPHENS on all four sides of the logo. Never place text, graphics, or other logos within this zone.
+    </div>
+  </div>
+
+  <!-- COLORS -->
+  <div class="section">
+    <div class="section-title">02 — Colour Palette</div>
+    <h2 class="section-heading">Brand Colours</h2>
+    <p class="section-desc">Our palette conveys authority, trust, and warmth. Navy anchors every layout; Gold is used sparingly as a premium accent; Cream provides approachable warmth.</p>
+    <div class="color-grid">
+      <div class="color-swatch">
+        <div class="swatch-block" style="background:#1a2744;"></div>
+        <div class="swatch-info">
+          <div class="swatch-name">Deep Navy</div>
+          <div class="swatch-hex">#1a2744</div>
+          <div class="swatch-role">Primary — authority</div>
+        </div>
+      </div>
+      <div class="color-swatch">
+        <div class="swatch-block" style="background:#243360;"></div>
+        <div class="swatch-info">
+          <div class="swatch-name">Navy Mid</div>
+          <div class="swatch-hex">#243360</div>
+          <div class="swatch-role">Secondary navy</div>
+        </div>
+      </div>
+      <div class="color-swatch">
+        <div class="swatch-block" style="background:#b8892a;"></div>
+        <div class="swatch-info">
+          <div class="swatch-name">Prestige Gold</div>
+          <div class="swatch-hex">#b8892a</div>
+          <div class="swatch-role">Accent — premium</div>
+        </div>
+      </div>
+      <div class="color-swatch">
+        <div class="swatch-block" style="background:#c9973a;"></div>
+        <div class="swatch-info">
+          <div class="swatch-name">Gold Light</div>
+          <div class="swatch-hex">#c9973a</div>
+          <div class="swatch-role">Hover / highlight</div>
+        </div>
+      </div>
+      <div class="color-swatch">
+        <div class="swatch-block" style="background:#f9f6f0; border-bottom: 1px solid #ede8df;"></div>
+        <div class="swatch-info">
+          <div class="swatch-name">Warm Cream</div>
+          <div class="swatch-hex">#f9f6f0</div>
+          <div class="swatch-role">Background warmth</div>
+        </div>
+      </div>
+      <div class="color-swatch">
+        <div class="swatch-block" style="background:#6b7280;"></div>
+        <div class="swatch-info">
+          <div class="swatch-name">Slate</div>
+          <div class="swatch-hex">#6b7280</div>
+          <div class="swatch-role">Body / secondary text</div>
+        </div>
+      </div>
+      <div class="color-swatch">
+        <div class="swatch-block" style="background:#1f2937;"></div>
+        <div class="swatch-info">
+          <div class="swatch-name">Charcoal</div>
+          <div class="swatch-hex">#1f2937</div>
+          <div class="swatch-role">Primary body text</div>
+        </div>
+      </div>
+      <div class="color-swatch">
+        <div class="swatch-block" style="background:#111827;"></div>
+        <div class="swatch-info">
+          <div class="swatch-name">Near Black</div>
+          <div class="swatch-hex">#111827</div>
+          <div class="swatch-role">Footer / deep dark</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TYPOGRAPHY -->
+  <div class="section">
+    <div class="section-title">03 — Typography</div>
+    <h2 class="section-heading">Type System</h2>
+    <p class="section-desc">Two typefaces carry the entire brand. Playfair Display for headlines — authoritative, warm, timeless. Inter for body copy — clean, modern, highly legible.</p>
+
+    <div class="type-specimen">
+      <div class="type-label">Display / Headlines <span>Playfair Display — serif</span></div>
+      <div class="specimen-display">Guiding Families<br>Through Difficult Times</div>
+      <div style="display:flex; gap:24px; flex-wrap:wrap; margin-top:16px;">
+        <span style="font-family:'Playfair Display',serif; font-size:22px; color:var(--navy);">Regular 400</span>
+        <span style="font-family:'Playfair Display',serif; font-size:22px; font-weight:600; color:var(--navy);">SemiBold 600</span>
+        <span style="font-family:'Playfair Display',serif; font-size:22px; font-weight:700; color:var(--navy);">Bold 700</span>
+        <span style="font-family:'Playfair Display',serif; font-size:22px; font-style:italic; color:var(--gold);">Italic 400</span>
+      </div>
+    </div>
+
+    <div class="type-specimen">
+      <div class="type-label">Body / UI <span>Inter — sans-serif</span></div>
+      <div class="specimen-body">At Stephens Family Law Consultancy, we combine rigorous legal expertise with genuine compassion — because we understand that every family matter is deeply personal, not just a legal problem to be solved.</div>
+      <div class="specimen-weights">
+        <div class="weight-row"><span class="wlabel">300 Light</span><span class="wsample" style="font-weight:300;">The quick brown fox</span></div>
+        <div class="weight-row"><span class="wlabel">400 Regular</span><span class="wsample" style="font-weight:400;">The quick brown fox</span></div>
+        <div class="weight-row"><span class="wlabel">500 Medium</span><span class="wsample" style="font-weight:500;">The quick brown fox</span></div>
+        <div class="weight-row"><span class="wlabel">600 SemiBold</span><span class="wsample" style="font-weight:600;">The quick brown fox</span></div>
+        <div class="weight-row"><span class="wlabel">700 Bold</span><span class="wsample" style="font-weight:700;">The quick brown fox</span></div>
+      </div>
+    </div>
+
+    <!-- Type scale -->
+    <div class="type-specimen">
+      <div class="type-label">Type Scale</div>
+      <div class="scale-grid">
+        <div class="scale-row"><span class="scale-label">xs</span><span class="scale-value">11px / 0.69rem</span><div class="scale-bar" style="width:22px;"></div></div>
+        <div class="scale-row"><span class="scale-label">sm</span><span class="scale-value">13px / 0.81rem</span><div class="scale-bar" style="width:40px;"></div></div>
+        <div class="scale-row"><span class="scale-label">base</span><span class="scale-value">16px / 1rem</span><div class="scale-bar" style="width:64px;"></div></div>
+        <div class="scale-row"><span class="scale-label">lg</span><span class="scale-value">20px / 1.25rem</span><div class="scale-bar" style="width:90px;"></div></div>
+        <div class="scale-row"><span class="scale-label">xl</span><span class="scale-value">26px / 1.625rem</span><div class="scale-bar" style="width:130px;"></div></div>
+        <div class="scale-row"><span class="scale-label">2xl</span><span class="scale-value">34px / 2.125rem</span><div class="scale-bar" style="width:180px;"></div></div>
+        <div class="scale-row"><span class="scale-label">3xl</span><span class="scale-value">42px / 2.625rem</span><div class="scale-bar" style="width:240px;"></div></div>
+        <div class="scale-row"><span class="scale-label">4xl</span><span class="scale-value">54px / 3.375rem</span><div class="scale-bar" style="width:320px;"></div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MOTIFS -->
+  <div class="section">
+    <div class="section-title">04 — Icons &amp; Motifs</div>
+    <h2 class="section-heading">Brand Iconography</h2>
+    <p class="section-desc">Iconography should always feel grounded, purposeful, and human. Use these approved motifs consistently across all touchpoints.</p>
+    <div class="motif-row">
+      <div class="motif-item"><span class="icon">⚖</span><span>Justice</span></div>
+      <div class="motif-item"><span class="icon">👨‍👩‍👧</span><span>Family</span></div>
+      <div class="motif-item"><span class="icon">📋</span><span>Agreements</span></div>
+      <div class="motif-item"><span class="icon">🏠</span><span>Property</span></div>
+      <div class="motif-item"><span class="icon">🤝</span><span>Resolution</span></div>
+      <div class="motif-item"><span class="icon">🛡️</span><span>Protection</span></div>
+      <div class="motif-item"><span class="icon">🔒</span><span>Confidential</span></div>
+      <div class="motif-item"><span class="icon">✓</span><span>Trust</span></div>
+    </div>
+  </div>
+
+  <!-- VOICE -->
+  <div class="section">
+    <div class="section-title">05 — Brand Voice</div>
+    <h2 class="section-heading">Tone &amp; Language</h2>
+    <p class="section-desc">Every word we write should feel like it comes from a trusted advisor — calm, clear, and on the client's side.</p>
+    <div class="voice-grid">
+      <div class="voice-card">
+        <div class="tag">Compassionate</div>
+        <h4>We lead with empathy</h4>
+        <p>We acknowledge the emotional weight of family law matters before diving into process. Clients should feel heard, not processed.</p>
+      </div>
+      <div class="voice-card">
+        <div class="tag">Clear</div>
+        <h4>Plain language always</h4>
+        <p>No legal jargon without explanation. We translate complexity into plain, actionable language so clients feel informed, not confused.</p>
+      </div>
+      <div class="voice-card">
+        <div class="tag">Authoritative</div>
+        <h4>Confident, not arrogant</h4>
+        <p>We write with conviction and expertise. We state what we believe and what we recommend — not "maybe" or "it depends" without context.</p>
+      </div>
+      <div class="voice-card">
+        <div class="tag">Reassuring</div>
+        <h4>Calm under pressure</h4>
+        <p>Our language is measured and steady. Even in difficult topics, we avoid alarming phrasing and instead project controlled, guiding confidence.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- USAGE RULES -->
+  <div class="section">
+    <div class="section-title">06 — Usage Rules</div>
+    <h2 class="section-heading">Brand Do's &amp; Don'ts</h2>
+    <p class="section-desc">Consistent application protects the integrity and trust our brand has earned.</p>
+    <div class="rules-grid">
+      <div class="rule-card do">
+        <span class="rule-badge">✓ Do</span>
+        <ul>
+          <li>Use the full wordmark wherever possible</li>
+          <li>Maintain minimum clear space around the logo</li>
+          <li>Use Playfair Display for all headings</li>
+          <li>Use the approved navy/gold/cream palette exclusively</li>
+          <li>Write in a warm, plain-language tone</li>
+          <li>Use the favicon mark in small/icon contexts</li>
+          <li>Keep the gold accent sparingly — for highlights and CTAs</li>
+        </ul>
+      </div>
+      <div class="rule-card dont">
+        <span class="rule-badge">✗ Don't</span>
+        <ul>
+          <li>Stretch, distort, or rotate the logo</li>
+          <li>Place the logo on clashing or busy backgrounds</li>
+          <li>Use unapproved typefaces for branded materials</li>
+          <li>Use gold as a primary background colour</li>
+          <li>Use all-caps for body copy</li>
+          <li>Use drop shadows on the logo</li>
+          <li>Alter the logo's colour values</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<!-- FOOTER -->
+<div class="guide-footer">
+  <span>© 2026 <strong>Stephens Family Law Consultancy</strong> — Brand Identity System v1.0</span>
+  <span>213 Sterling Road, Unit 210 &nbsp;·&nbsp; Confidential Internal Document</span>
+</div>
+
+</body>
+</html>

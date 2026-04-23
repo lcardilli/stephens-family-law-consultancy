@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <title>Services Poster — Stephens Family Law Consultancy</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet"/>
+  <style>
+    @page { size: A3 portrait; margin: 0; }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      width: 297mm;
+      height: 420mm;
+      background: #f9f6f0;
+      font-family: 'Inter', sans-serif;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .top-band {
+      background: #1a2744;
+      padding: 40px 60px 36px;
+      position: relative;
+    }
+    .top-band::after {
+      content: '';
+      position: absolute;
+      bottom: 0; left: 0; right: 0;
+      height: 4px;
+      background: linear-gradient(to right, #b8892a, #d4a94a, #b8892a);
+    }
+
+    .top-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .brand-icon {
+      width: 52px; height: 52px;
+      border-radius: 50%;
+      background: rgba(184,137,42,0.15);
+      border: 1.5px solid rgba(184,137,42,0.5);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 24px;
+    }
+
+    .brand-text .name {
+      font-family: 'Playfair Display', serif;
+      font-size: 20px;
+      font-weight: 700;
+      color: #ffffff;
+    }
+    .brand-text .tagline {
+      font-size: 11px;
+      color: rgba(255,255,255,0.45);
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      margin-top: 3px;
+    }
+
+    .header-right {
+      text-align: right;
+    }
+    .header-right .label {
+      font-size: 10px;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: #b8892a;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+    .header-right h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: 30px;
+      font-weight: 700;
+      color: #ffffff;
+      line-height: 1.1;
+    }
+    .header-right h2 em {
+      font-style: italic;
+      color: #c9973a;
+    }
+
+    /* Services body */
+    .body {
+      padding: 44px 60px;
+    }
+
+    .intro {
+      font-size: 15px;
+      color: #6b7280;
+      line-height: 1.7;
+      max-width: 680px;
+      margin-bottom: 36px;
+      border-left: 3px solid #b8892a;
+      padding-left: 18px;
+    }
+
+    .services-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 18px;
+    }
+
+    .service {
+      background: #ffffff;
+      border-radius: 8px;
+      padding: 24px 24px 22px;
+      border: 1px solid #ede8df;
+      display: flex;
+      gap: 16px;
+      align-items: flex-start;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .service::before {
+      content: '';
+      position: absolute;
+      left: 0; top: 0; bottom: 0;
+      width: 3px;
+      background: linear-gradient(to bottom, #b8892a, #d4a94a);
+    }
+
+    .service-icon {
+      font-size: 28px;
+      flex-shrink: 0;
+      line-height: 1;
+      margin-top: 2px;
+    }
+
+    .service-content h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 17px;
+      font-weight: 700;
+      color: #1a2744;
+      margin-bottom: 6px;
+    }
+
+    .service-content p {
+      font-size: 12.5px;
+      color: #6b7280;
+      line-height: 1.6;
+    }
+
+    /* Bottom CTA strip */
+    .cta-strip {
+      position: absolute;
+      bottom: 0; left: 0; right: 0;
+      background: #1a2744;
+      padding: 24px 60px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .cta-strip .cta-text {
+      font-family: 'Playfair Display', serif;
+      font-size: 20px;
+      font-weight: 600;
+      color: #ffffff;
+    }
+    .cta-strip .cta-text em {
+      font-style: italic;
+      color: #c9973a;
+    }
+
+    .cta-pill {
+      background: #b8892a;
+      color: #ffffff;
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      padding: 12px 28px;
+      border-radius: 4px;
+    }
+
+    .cta-strip .address {
+      font-size: 12px;
+      color: rgba(255,255,255,0.4);
+      line-height: 1.5;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="top-band">
+    <div class="top-header">
+      <div class="brand">
+        <div class="brand-icon">⚖</div>
+        <div class="brand-text">
+          <div class="name">Stephens Family Law Consultancy</div>
+          <div class="tagline">Trusted · Compassionate · Expert</div>
+        </div>
+      </div>
+      <div class="header-right">
+        <div class="label">Our Practice Areas</div>
+        <h2>How We Can<br><em>Help You</em></h2>
+      </div>
+    </div>
+  </div>
+
+  <div class="body">
+    <p class="intro">
+      From divorce and custody to adoption and protection orders — our consultants cover every area of family law with discretion, expertise, and genuine care for you and your family.
+    </p>
+
+    <div class="services-grid">
+      <div class="service">
+        <span class="service-icon">💍</span>
+        <div class="service-content">
+          <h3>Divorce &amp; Separation</h3>
+          <p>Expert guidance on all aspects of ending a marriage — property, finances, and support — with a focus on fair, lasting resolutions.</p>
+        </div>
+      </div>
+      <div class="service">
+        <span class="service-icon">👨‍👩‍👧</span>
+        <div class="service-content">
+          <h3>Child Custody &amp; Support</h3>
+          <p>We advocate firmly for your children's best interests, crafting custody and support arrangements that protect family stability.</p>
+        </div>
+      </div>
+      <div class="service">
+        <span class="service-icon">📋</span>
+        <div class="service-content">
+          <h3>Prenuptial Agreements</h3>
+          <p>Legally sound prenuptial agreements drafted to reflect both parties' interests before entering marriage.</p>
+        </div>
+      </div>
+      <div class="service">
+        <span class="service-icon">🏠</span>
+        <div class="service-content">
+          <h3>Property &amp; Asset Division</h3>
+          <p>Complex matrimonial assets, pensions, businesses, and international holdings assessed and divided equitably.</p>
+        </div>
+      </div>
+      <div class="service">
+        <span class="service-icon">🤝</span>
+        <div class="service-content">
+          <h3>Adoption &amp; Guardianship</h3>
+          <p>Patient, precise guidance through adoption processes and guardianship applications with genuine care.</p>
+        </div>
+      </div>
+      <div class="service">
+        <span class="service-icon">🛡️</span>
+        <div class="service-content">
+          <h3>Domestic Violence &amp; Protection</h3>
+          <p>Swift action when it matters most — emergency orders, safety planning, and ongoing legal representation.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="cta-strip">
+    <div class="cta-text">Ready to take the <em>first step?</em></div>
+    <div class="cta-pill">Free Consultation Available</div>
+    <div class="address">213 Sterling Road, Unit 210<br>info@stephensfamilylaw.com</div>
+  </div>
+
+</body>
+</html>
